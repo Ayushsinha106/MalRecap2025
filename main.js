@@ -11,6 +11,7 @@ rYear.textContent = TARGET_YEAR.value || 2026;
 
 async function startProcess() {
   const username = document.getElementById("username").value.trim();
+  const TARGET_YEAR = document.getElementById("year").value || 2026;
   if (!username) return alert("Enter username");
 
   document.getElementById("loading").style.display = "block";
