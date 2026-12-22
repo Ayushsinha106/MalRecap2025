@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -488,9 +488,14 @@
   <body>
     <div class="container">
       <div class="hero">
-        <h1>Anime Recap <span id="year-display">2025</span></h1>
+        <h1>Anime Recap <span id="year-display">By Year</span></h1>
         <div class="search-box">
           <input type="text" id="username" placeholder="MAL Username" />
+          <input
+            type="number"
+            id="year"
+            placeholder="Year (e.g., 2026) Default is 2026"
+          />
           <button class="btn" id="generateBtn">Generate</button>
         </div>
         <p
@@ -549,7 +554,7 @@
             <div id="recap-bg"></div>
             <div class="recap-content">
               <div class="r-header">
-                <div class="r-year">2025</div>
+                <div id="r-year">2026</div>
                 <div class="r-user" id="r-username">USER RECAP</div>
               </div>
 

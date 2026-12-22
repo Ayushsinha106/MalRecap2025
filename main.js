@@ -1,10 +1,13 @@
 const CLIENT_ID = import.meta.env.VITE_MAL_CLIENT_ID;
 const CORS_PROXY = "https://cors-anywhere-mn0f.onrender.com/";
-const TARGET_YEAR = 2025;
+const TARGET_YEAR = document.getElementById("year").value || 2026;
 let GLOBAL_DATA = [];
 
 document.getElementById("year-display").innerText = TARGET_YEAR;
 document.getElementById("generateBtn").addEventListener("click", startProcess);
+
+const rYear = document.getElementById("r-year");
+rYear.textContent = TARGET_YEAR.value || 2026;
 
 async function startProcess() {
   const username = document.getElementById("username").value.trim();
@@ -82,7 +85,7 @@ function processStats(data) {
 
     n.genres?.forEach((g) => (genres[g.name] = (genres[g.name] || 0) + 1));
     n.studios?.forEach(
-      (st) => (studios[st.name] = (studios[st.name] || 0) + 1)
+      (st) => (studios[st.name] = (studios[st.name] || 0) + 1),
     );
   });
 
@@ -122,7 +125,7 @@ function updateUI(stats, username) {
   document.getElementById("genreList").innerHTML = stats.genres
     .map(
       ([n, c]) =>
-        `<li><span>${n}</span><span class="highlight">${c}</span></li>`
+        `<li><span>${n}</span><span class="highlight">${c}</span></li>`,
     )
     .join("");
 
@@ -134,9 +137,8 @@ function updateUI(stats, username) {
 
   // Recap Background
   if (stats.favImg)
-    document.getElementById(
-      "recap-bg"
-    ).style.backgroundImage = `url('${stats.favImg}')`;
+    document.getElementById("recap-bg").style.backgroundImage =
+      `url('${stats.favImg}')`;
 
   // Recap Top 3 Images
   const rTop3 = document.getElementById("r-top3-container");
@@ -166,7 +168,7 @@ function updateUI(stats, username) {
                     <div class="r-list-item">
                         <span class="r-list-name">${n}</span>
                         <span class="r-list-val">${c}</span>
-                    </div>`
+                    </div>`,
       )
       .join("");
   };
@@ -185,8 +187,8 @@ window.openModal = function (type) {
   if (type === "list") {
     GLOBAL_DATA.sort((a, b) =>
       (b.list_status.start_date || "").localeCompare(
-        a.list_status.start_date || ""
-      )
+        a.list_status.start_date || "",
+      ),
     ).forEach((item) => {
       const n = item.node;
       body.innerHTML += `
@@ -232,7 +234,7 @@ window.openModal = function (type) {
       const mAnime = GLOBAL_DATA.filter(
         (a) =>
           a.list_status.finish_date &&
-          a.list_status.finish_date.includes(`${TARGET_YEAR}-${mNum}`)
+          a.list_status.finish_date.includes(`${TARGET_YEAR}-${mNum}`),
       );
 
       // Avg Calc
@@ -256,7 +258,7 @@ window.openModal = function (type) {
               a.node.main_picture?.medium
             }"><div style="position:absolute;bottom:0;right:0;background:var(--accent);color:#000;font-size:0.6rem;padding:1px 3px;">${
               a.list_status.score || "-"
-            }</div></div>`)
+            }</div></div>`),
         );
 
       mBox.appendChild(content);
