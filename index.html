@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anime Recap</title>
+    <title>Anime &amp; Manga Recap</title>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -24,56 +24,23 @@
         --text-main: #ffffff;
         --text-muted: #949ba4;
       }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: "Poppins", sans-serif;
-      }
+      * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
       /* Keep Font Awesome icons from being overridden by the rule above */
-      .fas {
-        font-family: "Font Awesome 6 Free";
-      }
-      body {
-        background: var(--bg-dark);
-        color: var(--text-main);
-        min-height: 100vh;
-        padding-bottom: 50px;
-      }
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-      .muted {
-        color: var(--text-muted);
-        font-size: 0.85rem;
-      }
+      .fas { font-family: "Font Awesome 6 Free"; }
+      body { background: var(--bg-dark); color: var(--text-main); min-height: 100vh; padding-bottom: 50px; }
+      .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+      .muted { color: var(--text-muted); font-size: 0.85rem; }
 
       /* --- Hero --- */
       .hero {
         text-align: center;
         padding: 50px 0 20px;
-        background: radial-gradient(
-          circle at top,
-          #1e2330 0%,
-          var(--bg-dark) 70%
-        );
+        background: radial-gradient(circle at top, #1e2330 0%, var(--bg-dark) 70%);
       }
-      h1 {
-        font-size: clamp(2rem, 7vw, 3rem);
-        font-weight: 800;
-      }
-      h1 span {
-        color: var(--primary);
-      }
-      .search-box {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 20px;
-      }
+      h1 { font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; }
+      h1 span { color: var(--primary); }
+      h1 span.plain { color: inherit; }
+      .search-box { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
       input {
         padding: 12px 20px;
         border-radius: 10px;
@@ -92,21 +59,11 @@
         font-weight: 600;
         cursor: pointer;
       }
-      button.btn:hover {
-        filter: brightness(1.1);
-      }
-      button.btn:disabled {
-        opacity: 0.5;
-        cursor: wait;
-      }
+      button.btn:hover { filter: brightness(1.1); }
+      button.btn:disabled { opacity: 0.5; cursor: wait; }
 
       /* --- Dashboard: 4 columns desktop, 2 on tablet and phone --- */
-      .dashboard {
-        display: none;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-        margin-top: 30px;
-      }
+      .dashboard { display: none; margin-bottom: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
       .card {
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -117,387 +74,163 @@
         min-width: 0;
         color: inherit;
       }
-      .span-2 {
-        grid-column: span 2;
-      }
-      .span-4 {
-        grid-column: 1 / -1;
-      }
-      h2 {
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        margin-bottom: 12px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-      .big-stat {
-        font-size: clamp(1.8rem, 6vw, 2.5rem);
-        font-weight: 700;
-        margin-top: auto;
-      }
+      .span-2 { grid-column: span 2; }
+      .span-4 { grid-column: 1 / -1; }
+      h2 { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+      .big-stat { font-size: clamp(1.8rem, 6vw, 2.5rem); font-weight: 700; margin-top: auto; }
 
-      .persona {
-        text-align: center;
-        border-color: var(--primary);
-        background: linear-gradient(135deg, #1b2040, #241a36);
-      }
-      #persona-name {
-        font-size: clamp(1.5rem, 6vw, 2.2rem);
-        font-weight: 800;
-        color: var(--accent);
-      }
+      .persona { text-align: center; border-color: var(--primary); background: linear-gradient(135deg, #1b2040, #241a36); }
+      #persona-name { font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 800; color: var(--accent); }
 
-      button.action-card {
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        font-size: 1rem;
-        font-weight: 600;
-        transition: transform 0.2s;
-      }
-      button.action-card:hover {
-        transform: translateY(-3px);
-        background: #1c232e;
-      }
-      .action-card i {
-        font-size: 1.8rem;
-        margin-bottom: 8px;
-        color: var(--primary);
-      }
+      button.action-card { align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; font-weight: 600; transition: transform 0.2s; }
+      button.action-card:hover { transform: translateY(-3px); background: #1c232e; }
+      .action-card i { font-size: 1.8rem; margin-bottom: 8px; color: var(--primary); }
 
       /* Favorites (every 10/10) */
-      .anime-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-        gap: 12px;
-      }
-      .anime-item {
-        position: relative;
-        min-width: 0;
-        color: inherit;
-        text-decoration: none;
-      }
-      .anime-item img {
-        width: 100%;
-        aspect-ratio: 2 / 3;
-        object-fit: cover;
-        display: block;
-        border-radius: 8px;
-        background: #222836;
-      }
-      .anime-name {
-        font-size: 0.75rem;
-        margin-top: 5px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
+      .anime-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
+      .anime-item { position: relative; min-width: 0; color: inherit; text-decoration: none; }
+      .anime-item img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; border-radius: 8px; background: #222836; }
+      .anime-name { font-size: 0.75rem; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .score-badge {
-        position: absolute;
-        top: 4px;
-        right: 4px;
-        background: rgba(0, 0, 0, 0.8);
-        color: var(--accent);
-        font-weight: bold;
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-size: 0.7rem;
+        position: absolute; top: 4px; right: 4px;
+        background: rgba(0, 0, 0, 0.8); color: var(--accent);
+        font-weight: bold; padding: 2px 6px; border-radius: 4px; font-size: 0.7rem;
       }
 
       /* Insights */
-      #insights {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 16px;
-      }
-      .insight h2 i {
-        color: var(--accent);
-        margin-right: 4px;
-      }
-      .insight-value {
-        font-size: 1.15rem;
-        font-weight: 600;
-        overflow-wrap: anywhere;
-        margin-bottom: 4px;
-      }
+      #insights { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+      .insight h2 i { color: var(--accent); margin-right: 4px; }
+      .insight-value { font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; margin-bottom: 4px; }
 
       /* Bar charts */
-      .bars {
-        display: flex;
-        gap: 4px;
-        height: 160px;
-      }
-      .bar-col {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .bar-num,
-      .bar-lbl {
-        font-size: 0.65rem;
-        color: var(--text-muted);
-        height: 16px;
-      }
-      .bar-track {
-        flex: 1;
-        width: 100%;
-        display: flex;
-        align-items: flex-end;
-      }
-      .bar {
-        width: 100%;
-        background: var(--primary);
-        border-radius: 4px 4px 0 0;
-      }
+      .bars { display: flex; gap: 4px; height: 160px; }
+      .bar-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+      .bar-num, .bar-lbl { font-size: 0.65rem; color: var(--text-muted); height: 16px; }
+      .bar-track { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+      .bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; }
 
-      ul.simple-list li {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 8px 0;
-        border-bottom: 1px solid var(--border);
-        font-size: 0.9rem;
-        list-style: none;
-      }
-      .highlight {
-        color: var(--accent);
-        font-weight: 600;
-      }
+      ul.simple-list li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; list-style: none; }
+      .highlight { color: var(--accent); font-weight: 600; }
 
       /* Recap infographic: the canvas scales to the screen, keeping its shape */
-      .recap-section {
-        grid-column: 1 / -1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-top: 30px;
-      }
-      #recapCanvas {
-        width: 100%;
-        max-width: 540px;
-        aspect-ratio: 9 / 16;
-        height: auto;
-        border: 1px solid #333;
-        border-radius: 16px;
-        background: #0f1218;
-      }
-      #downloadBtn {
-        margin-top: 16px;
-        background: var(--success);
-        width: min(280px, 100%);
-      }
+      .recap-section { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; margin-top: 30px; }
+      #recapCanvas { width: 100%; max-width: 540px; aspect-ratio: 9 / 16; height: auto; border: 1px solid #333; border-radius: 16px; background: #0f1218; }
+      #downloadBtn { margin-top: 16px; background: var(--success); width: min(280px, 100%); }
+
+      /* Tabs */
+      .tabs { display: flex; gap: 6px; margin: 24px auto 0; max-width: 520px; background: var(--card-bg); padding: 6px; border-radius: 14px; border: 1px solid var(--border); }
+      .tab { flex: 1; min-width: 0; padding: 10px 4px; background: none; border: none; border-radius: 10px; color: var(--text-muted); font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+      .tab.active { background: var(--primary); color: #fff; }
+      .warning { color: var(--accent); text-align: center; margin-top: 10px; font-size: 0.85rem; }
+      #emptyTab { display: none; }
+      .type-badge { position: absolute; top: 4px; left: 4px; background: var(--primary); color: #fff; font-size: 0.55rem; padding: 1px 5px; border-radius: 4px; text-transform: uppercase; }
+      .big-stat.long { font-size: clamp(1.2rem, 4.5vw, 2rem); overflow-wrap: anywhere; }
+
+      /* Compare */
+      #compare { display: none; margin-top: 24px; }
+      .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
+      .choices label { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 8px 14px; cursor: pointer; font-size: 0.85rem; }
+      .choices input { width: auto; accent-color: var(--primary); }
+      #compareTable, #compareRecaps { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 8px; }
+      .cmp-head { font-weight: 800; text-align: center; color: var(--primary); padding: 8px 0; }
+      .cmp-label { grid-column: 1 / -1; text-align: center; color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; }
+      .cmp-cell { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; font-weight: 600; font-size: 0.9rem; overflow-wrap: anywhere; min-width: 0; }
+      .cmp-cell.win { border-color: var(--accent); color: var(--accent); }
+      .cmp-posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 6px; font-weight: 400; }
+      .cmp-title { text-align: center; margin: 30px 0 12px; }
+      .cmp-recap { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; text-align: center; }
+      .cmp-recap canvas { width: 100%; max-width: 380px; aspect-ratio: 9 / 16; height: auto; border-radius: 10px; border: 1px solid #333; }
+      .cmp-recap .btn { background: var(--success); padding: 10px 8px; width: 100%; max-width: 380px; font-size: 0.75rem; }
 
       /* --- Modals --- */
       .modal-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.8);
-        display: none;
-        justify-content: center;
-        align-items: center;
-        z-index: 1000;
-        backdrop-filter: blur(5px);
+        position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
+        display: none; justify-content: center; align-items: center;
+        z-index: 1000; backdrop-filter: blur(5px);
       }
       .modal-content {
-        background: var(--bg-dark);
-        width: 92%;
-        max-width: 1000px;
-        height: 90vh;
-        height: 90dvh;
-        border-radius: 20px;
-        border: 1px solid #333;
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
+        background: var(--bg-dark); width: 92%; max-width: 1000px; height: 90vh; height: 90dvh;
+        border-radius: 20px; border: 1px solid #333; display: flex; flex-direction: column; overflow: hidden;
       }
-      .modal-header {
-        padding: 16px 20px;
-        border-bottom: 1px solid #333;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: var(--card-bg);
-      }
-      .modal-body {
-        padding: 16px;
-        overflow-y: auto;
-        flex: 1;
-      }
-      .close-btn {
-        background: none;
-        border: none;
-        color: #fff;
-        font-size: 1.8rem;
-        cursor: pointer;
-        padding: 0 8px;
-      }
+      .modal-header { padding: 16px 20px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); }
+      .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+      .close-btn { background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; padding: 0 8px; }
 
-      .detail-card {
-        display: flex;
-        gap: 15px;
-        background: var(--card-bg);
-        padding: 12px;
-        margin-bottom: 12px;
-        border-radius: 12px;
-        border: 1px solid var(--border);
-      }
-      .detail-img {
-        width: 70px;
-        height: 105px;
-        object-fit: cover;
-        border-radius: 8px;
-        flex-shrink: 0;
-      }
-      .detail-info {
-        flex: 1;
-        min-width: 0;
-      }
-      .detail-score {
-        float: right;
-        color: var(--accent);
-        margin-left: 8px;
-      }
-      .detail-title {
-        font-weight: 600;
-        margin-bottom: 6px;
-        overflow-wrap: anywhere;
-      }
+      .detail-card { display: flex; gap: 15px; background: var(--card-bg); padding: 12px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--border); }
+      .detail-img { width: 70px; height: 105px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+      .detail-info { flex: 1; min-width: 0; }
+      .detail-score { float: right; color: var(--accent); margin-left: 8px; }
+      .detail-title { font-weight: 600; margin-bottom: 6px; overflow-wrap: anywhere; }
 
-      .cal-note {
-        margin-bottom: 12px;
-      }
-      .calendar-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-      }
-      .month-box {
-        background: var(--card-bg);
-        border-radius: 12px;
-        border: 1px solid var(--border);
-        overflow: hidden;
-      }
-      .month-header {
-        background: #1c232e;
-        padding: 10px 15px;
-        border-bottom: 1px solid var(--border);
-        color: var(--primary);
-        font-weight: bold;
-        display: flex;
-        justify-content: space-between;
-      }
-      .month-avg {
-        background: rgba(244, 117, 33, 0.2);
-        color: var(--accent);
-        padding: 2px 6px;
-        border-radius: 4px;
-        font-size: 0.8rem;
-      }
-      .month-content {
-        padding: 10px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .cal-item {
-        width: 60px;
-        position: relative;
-      }
-      .cal-item img {
-        width: 100%;
-        height: 85px;
-        object-fit: cover;
-        border-radius: 6px;
-        display: block;
-      }
-      .cal-item.carry img {
-        opacity: 0.55;
-      }
-      .cal-score {
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        background: var(--accent);
-        color: #000;
-        font-size: 0.6rem;
-        padding: 1px 3px;
-      }
-      .empty {
-        width: 100%;
-        text-align: center;
-        color: #555;
-        font-style: italic;
-        padding: 20px;
-      }
+      .cal-note { margin-bottom: 12px; }
+      .calendar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .month-box { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+      .month-header { background: #1c232e; padding: 10px 15px; border-bottom: 1px solid var(--border); color: var(--primary); font-weight: bold; display: flex; justify-content: space-between; }
+      .month-avg { background: rgba(244, 117, 33, 0.2); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; }
+      .month-content { padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+      .cal-item { width: 60px; position: relative; }
+      .cal-item img { width: 100%; height: 85px; object-fit: cover; border-radius: 6px; display: block; }
+      .cal-item.carry img { opacity: 0.55; }
+      .cal-score { position: absolute; bottom: 0; right: 0; background: var(--accent); color: #000; font-size: 0.6rem; padding: 1px 3px; }
+      .empty { width: 100%; text-align: center; color: #555; font-style: italic; padding: 20px; }
 
       @media (max-width: 900px) {
-        .dashboard {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .span-2 {
-          grid-column: 1 / -1;
-        }
-        .calendar-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
+        .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .span-2 { grid-column: 1 / -1; }
+        .calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (max-width: 560px) {
-        .container {
-          padding: 12px;
-        }
-        .dashboard {
-          gap: 10px;
-        }
-        .card {
-          padding: 14px;
-        }
-        .search-box input,
-        .search-box .btn {
-          width: 100%;
-        }
-        .anime-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 8px;
-        }
-        #insights {
-          grid-template-columns: 1fr;
-          gap: 10px;
-        }
-        .calendar-grid {
-          grid-template-columns: 1fr;
-        }
-        .bars {
-          gap: 2px;
-        }
-        .bar-lbl {
-          font-size: 0.55rem;
-        }
+        .container { padding: 12px; }
+        .dashboard { gap: 10px; }
+        .card { padding: 14px; }
+        .search-box input, .search-box .btn { width: 100%; }
+        .anime-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        #insights { grid-template-columns: 1fr; gap: 10px; }
+        .calendar-grid { grid-template-columns: 1fr; }
+        .bars { gap: 2px; }
+        .bar-lbl { font-size: 0.55rem; }
+        .cmp-cell { font-size: 0.78rem; padding: 8px 4px; }
       }
     </style>
   </head>
   <body>
     <div class="container">
       <div class="hero">
-        <h1>Anime Recap <span id="year-display">2026</span></h1>
+        <h1><span class="plain" id="app-name">Anime</span> Recap <span id="year-display">2026</span></h1>
         <div class="search-box">
           <input type="text" id="username" placeholder="MAL Username" />
           <input type="number" id="year" placeholder="Year (default 2026)" />
           <button class="btn" id="generateBtn">Generate</button>
         </div>
-        <p
-          id="loading"
-          style="display: none; margin-top: 15px; color: var(--primary)"
-        >
+        <p id="loading" style="display: none; margin-top: 15px; color: var(--primary)">
           Fetching data...
         </p>
       </div>
 
+      <div id="results" style="display: none">
+      <nav class="tabs">
+        <button class="tab" data-tab="anime">Anime</button>
+        <button class="tab" data-tab="manga">Manga</button>
+        <button class="tab" data-tab="combined">Combined</button>
+        <button class="tab" data-tab="compare">Compare</button>
+      </nav>
+      <p class="warning" id="warning"></p>
+      <p class="muted empty" id="emptyTab"></p>
+
+      <div id="compare">
+        <div class="choices" id="compareChoices">
+          <label><input type="checkbox" value="anime" checked /> Anime</label>
+          <label><input type="checkbox" value="manga" checked /> Manga</label>
+          <label><input type="checkbox" value="combined" /> Combined</label>
+        </div>
+        <div id="compareTable"></div>
+        <h2 class="cmp-title">Recaps side by side</h2>
+        <div id="compareRecaps"></div>
+      </div>
+
       <div class="dashboard" id="dashboard">
         <div class="card persona span-4">
-          <h2>Your anime personality</h2>
+          <h2>Your personality</h2>
           <div id="persona-name"></div>
           <div class="muted" id="persona-text"></div>
         </div>
@@ -507,11 +240,11 @@
           <div class="big-stat" id="stat-total">0</div>
         </div>
         <div class="card">
-          <h2><i class="fas fa-play"></i> Episodes</h2>
-          <div class="big-stat" id="stat-episodes">0</div>
+          <h2><i class="fas fa-play"></i> <span id="unit-label">Episodes</span></h2>
+          <div class="big-stat" id="stat-units">0</div>
         </div>
         <div class="card">
-          <h2><i class="fas fa-clock"></i> Hours</h2>
+          <h2><i class="fas fa-clock"></i> <span id="hours-label">Hours</span></h2>
           <div class="big-stat" id="stat-hours">0</div>
           <div class="muted" id="stat-days"></div>
         </div>
@@ -528,10 +261,7 @@
         </button>
 
         <div class="card span-4">
-          <h2>
-            <i class="fas fa-trophy"></i>
-            <span id="favTitle">Your Favorites</span>
-          </h2>
+          <h2><i class="fas fa-trophy"></i> <span id="favTitle">Your Favorites</span></h2>
           <div class="anime-grid" id="topRatedGrid"></div>
         </div>
 
@@ -551,8 +281,12 @@
           <ul class="simple-list" id="genreList"></ul>
         </div>
         <div class="card span-2">
-          <h2><i class="fas fa-film"></i> Top Studios</h2>
+          <h2><i class="fas fa-film"></i> <span id="creatorTitle">Top Studios</span></h2>
           <ul class="simple-list" id="studioList"></ul>
+        </div>
+        <div class="card span-4" id="authorCard">
+          <h2><i class="fas fa-pen-nib"></i> Top Authors</h2>
+          <ul class="simple-list" id="authorList"></ul>
         </div>
 
         <div class="recap-section">
@@ -563,15 +297,14 @@
           </button>
         </div>
       </div>
+      </div>
     </div>
 
     <div class="modal-overlay" id="mainModal">
       <div class="modal-content">
         <div class="modal-header">
           <h3 id="modalTitle">Details</h3>
-          <button class="close-btn" id="closeBtn" aria-label="Close">
-            &times;
-          </button>
+          <button class="close-btn" id="closeBtn" aria-label="Close">&times;</button>
         </div>
         <div class="modal-body" id="modalBody"></div>
       </div>
